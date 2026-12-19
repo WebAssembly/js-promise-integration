@@ -1510,7 +1510,7 @@ To <dfn>create a suspending function</dfn> from a JavaScript function |func|, wi
             1. Let |prRet| be the result of [$PromiseResolve$]({{%Promise%}},|ret|.\[[Value]]).
             1. Assert: |prRet|.\[[Type]] is <emu-const>throw</emu-const> or <emu-const>normal</emu-const>.
             1. If |prRet|.\[[Type]] is <emu-const>throw</emu-const>, then:
-                1. Let |type|, |payload| and |opaqueData| be the result of [=coerce a JavaScript exception|coercing the JavaScript exception=] |ret|.\[[Value]].
+                1. Let |type|, |payload| and |opaqueData| be the result of [=coerce a JavaScript exception|coercing the JavaScript exception=] |prRet|.\[[Value]].
                 1. [=WebAssembly/Throw=] with |type|, |payload| and |opaqueData|.
             1. Otherwise,
                 1. Let |promise| be |prRet|.\[[Value]].
@@ -1521,7 +1521,7 @@ To <dfn>create a suspending function</dfn> from a JavaScript function |func|, wi
                     1. Perform [=throw a JavaScript exception=] with a {{SuspendError}}.
                 1. Otherwise, set the entry to [=active=].
                 1. If |awaitResult|.\[[Type]] is <emu-const>throw</emu-const>, then:
-                   1. Let |type|, |payload| and |opaqueData| be the result of [=coerce a JavaScript exception|coercing the JavaScript exception=] |ret|.\[[Value]].
+                   1. Let |type|, |payload| and |opaqueData| be the result of [=coerce a JavaScript exception|coercing the JavaScript exception=] |awaitResult|.\[[Value]].
                    1. [=WebAssembly/Throw=] with |type|, |payload| and |opaqueData|.
                 1. Otherwise, return the result of performing [=coerce a JavaScript return=] on |resultTypes| and |awaitResult|.
     1. Let |store| be the [=surrounding agent=]'s [=associated store=].
